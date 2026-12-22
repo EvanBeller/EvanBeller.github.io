@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Evan Beller portfolio</title>
+<title>evanbeller.com</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Evan Beller, mechanical engineering student at USC. Combat robots, drones, robotics and automation projects.">
 <link rel="canonical" href="https://evanbeller.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -293,7 +296,7 @@ page.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]'))toTop=t
 // The resume: a picture of the PDF, plus a button that saves the PDF itself.
 // Inside Claude a page can only save files through claude.use; on a normal website the plain link works.
 const PDF='Evan-Beller-Resume.pdf';
-const resume=()=>{open='resume';v.pause();home.hidden=true;page.hidden=false;document.title='Resume | Evan Beller';
+const resume=()=>{open='resume';v.pause();home.hidden=true;page.hidden=false;
  page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <article class="cv"><div class="cvh"><h1 tabindex="-1">Resume</h1><a class="btn f" id="pdf" href="${PDF}" target="_blank" hidden>Download PDF</a></div>${fig(['resume','Evan Beller’s resume'])}</article>`;
  scrollTo({top:0,behavior:'instant'});page.querySelector('h1').focus({preventScroll:true});
@@ -303,14 +306,14 @@ const resume=()=>{open='resume';v.pause();home.hidden=true;page.hidden=false;doc
 const go=()=>{const id=location.hash.slice(1),i=work.findIndex(w=>w.slug==id);
  if($('view').open)$('view').close();
  if(id=='resume')return resume();
- if(i<0){page.hidden=true;page.innerHTML='';home.hidden=false;document.title='Evan Beller portfolio';
+ if(i<0){page.hidden=true;page.innerHTML='';home.hidden=false;
   const t=!open&&$(id);
   if(open){const a=home.querySelector(`[href="#${work.find(w=>w.slug==open)?.of||open}"]`);open=null;
    if($(id)&&id!='work'&&(id!='home'||toTop))$(id).scrollIntoView();else{scrollTo({top:homeY||a.getBoundingClientRect().top+scrollY-120,behavior:'instant'});a.focus({preventScroll:true})}toTop=false}
   else if(t)t.scrollIntoView();
   if(!calm.matches)v.play().catch(()=>{});return}
  const w=work[i],m=main.indexOf(w),up=work.find(x=>x.slug==w.of),n=main[m-1],o=m<0?null:main[m+1],won=(w.won||[]).filter(x=>x[0]!='~').map(x=>x.split('|')[0]);
- open=w.slug;v.pause();home.hidden=true;page.hidden=false;document.title=w.name+' | Evan Beller';
+ open=w.slug;v.pause();home.hidden=true;page.hidden=false;
  page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a>${up?`<a href="#${up.slug}">Aethon</a>`:''}<a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <article><header style="--la:${(sizes[w.lead[0]][0]/sizes[w.lead[0]][1]).toFixed(3)}"><div class="top"><p class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</p><h1 tabindex="-1">${w.name}</h1></div><div class="say"><p class="line">${w.line}</p>${won.length?`<ul class="res">${won.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
 <div class="lead${w.fit?' fit':''}${w.cap?' cap':''}">${fig(w.lead)}</div>
