@@ -102,7 +102,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 #pane{overflow:auto;display:grid;place-items:center}#big{width:auto;height:auto;max-width:100%;max-height:100%;cursor:zoom-in;object-fit:contain}
 #pane.zoom{place-items:start}#pane.zoom #big{max-width:none;max-height:none;width:max(100%,1000px);cursor:zoom-out}
 .ar{all:unset;box-sizing:border-box;position:fixed;top:50%;margin-top:-30px;width:60px;height:60px;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}.ar[hidden]{display:none}.ar svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3}.ar:hover{background:var(--r)}.ar:focus-visible{outline:3px solid var(--g);outline-offset:3px}#prev{left:14px}#next{right:14px}@media(max-width:760px){.ar{width:48px;height:48px;margin-top:-24px}#prev{left:6px}#next{right:6px}}@media(min-width:761px){#pane:not(.zoom){padding:0 88px}}
-.cv{gap:20px}.cvh{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}article.cv>*{max-width:900px}.cv h1{font-size:clamp(46px,5.4vw,72px)}.cv figcaption{display:none}.cv .ph{background:#fff}
+.cv{gap:20px}.cvh{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}article.cv>*{max-width:900px}.bk{min-height:44px;padding:0 16px;gap:8px;white-space:nowrap}#page nav .bk{margin-left:auto}.top .bk{display:none}@media(max-width:760px){#page nav .bk{display:none}.top{position:relative}.top .bk{display:inline-flex;position:absolute;right:0;top:-14px;min-height:42px}.top .dt{padding-right:104px}}.cvh h1{margin-right:auto}.cvh{column-gap:10px}#out{width:52px;padding:0;justify-content:center;font-size:20px}@media(max-width:760px){.cvh{flex-wrap:nowrap}.cvh .btn{white-space:nowrap}#out{flex:none;width:48px}}.cv h1{font-size:clamp(46px,5.4vw,72px)}.cv figcaption{display:none}.cv .ph{background:#fff}
 /* Pages with two picture rows: smaller pictures on big screens */
 article header{margin:0 auto}
 @media(min-width:1600px){article:has(.pics+.pics) .pics figure{max-width:calc(var(--a)*max(220px,min(30vh,14.2vw)))}}
@@ -298,8 +298,10 @@ page.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]'))toTop=t
 const PDF='Evan-Beller-Resume.pdf';
 const resume=()=>{open='resume';v.pause();home.hidden=true;page.hidden=false;
  page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
-<article class="cv"><div class="cvh"><h1 tabindex="-1">Resume</h1><a class="btn f" id="pdf" href="${PDF}" target="_blank" hidden>Download PDF</a></div>${fig(['resume','Evan Beller’s resume'])}</article>`;
+<article class="cv"><div class="cvh"><h1 tabindex="-1">Resume</h1><a class="btn f" id="pdf" href="${PDF}" target="_blank" hidden>Download PDF</a><button class="btn" id="out" aria-label="Close resume" title="Close">✕</button></div>${fig(['resume','Evan Beller’s resume'])}</article>`;
  scrollTo({top:0,behavior:'instant'});page.querySelector('h1').focus({preventScroll:true});
+ // The X goes back to your spot on the home page, or to the top if you came straight here
+ $('out').onclick=()=>{toTop=!homeY;location.hash='home'};
  const b=$('pdf');if(!self.claude?.use){b.hidden=false;return}
  claude.use('downloads').then(d=>{if(!d)return;b.hidden=false;const file=fetch(PDF).then(r=>r.ok?r.blob():Promise.reject());file.catch(()=>b.hidden=true);
   b.onclick=async e=>{e.preventDefault();try{await d.save({filename:PDF,data:await file})}catch(x){if(!/declined|rate_limited/.test(x?.code))b.hidden=true}}}).catch(()=>{})};
@@ -313,9 +315,11 @@ const go=()=>{const id=location.hash.slice(1),i=work.findIndex(w=>w.slug==id);
   else if(t)t.scrollIntoView();
   if(!calm.matches)v.play().catch(()=>{});return}
  const w=work[i],m=main.indexOf(w),up=work.find(x=>x.slug==w.of),n=main[m-1],o=m<0?null:main[m+1],won=(w.won||[]).filter(x=>x[0]!='~').map(x=>x.split('|')[0]);
+ // Back sits in the menu on computers and beside the date on phones; CSS shows one of them
+ const back='<button class="btn bk"><span aria-hidden="true">←</span> Back</button>';
  open=w.slug;v.pause();home.hidden=true;page.hidden=false;
- page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a>${up?`<a href="#${up.slug}">Aethon</a>`:''}<a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
-<article><header style="--la:${(sizes[w.lead[0]][0]/sizes[w.lead[0]][1]).toFixed(3)}"><div class="top"><p class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</p><h1 tabindex="-1">${w.name}</h1></div><div class="say"><p class="line">${w.line}</p>${won.length?`<ul class="res">${won.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+ page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a>${up?`<a href="#${up.slug}">Aethon</a>`:''}<a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a>${back}</nav>
+<article><header style="--la:${(sizes[w.lead[0]][0]/sizes[w.lead[0]][1]).toFixed(3)}"><div class="top">${back}<p class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</p><h1 tabindex="-1">${w.name}</h1></div><div class="say"><p class="line">${w.line}</p>${won.length?`<ul class="res">${won.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
 <div class="lead${w.fit?' fit':''}${w.cap?' cap':''}">${fig(w.lead)}</div>
 <section class="did"><div><h2>What I did</h2>${li(w.did)}</div>${w.next?`<div><h2>What’s next</h2>${li(w.next)}</div>`:''}${w.facts?`<dl class="facts">${w.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</section></header>
 ${[w.pics,w.pics2||[]].map(r=>r.length?`<div class="pics">${r.map(fig).join('')}</div>`:'').join('')}
@@ -323,6 +327,7 @@ ${w.link?`<p><a class="btn" href="${w.link[0]}">${w.link[1]}</a></p>`:''}${w.fea
 ${w.more?`<details><summary>${w.more[0]}</summary>${Array.isArray(w.more[1])?table(...w.more[1].slice(1)):w.more[1]}</details>`:''}</article>
 <div class="nx">${up?`<a href="#${up.slug}"><span>Back to</span>${up.name}</a>`:n?`<a href="#${n.slug}"><span>Newer</span>${n.name}</a>`:'<i></i>'}${o?`<a href="#${o.slug}"><span>Older</span>${o.name}</a>`:'<i></i>'}</div>`;
  scrollTo({top:0,behavior:'instant'});page.querySelector('h1').focus({preventScroll:true});
+ page.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{location.hash=up?up.slug:'work'});
  page.querySelectorAll('video').forEach(c=>{if(!calm.matches)seen.observe(c)})};
 const seen=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));
 $('list').onclick=$('side').onclick=()=>homeY=scrollY;
