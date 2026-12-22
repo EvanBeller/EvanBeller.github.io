@@ -24,7 +24,7 @@ section,footer{padding:clamp(64px,9vw,120px) max(5vw,18px)}
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#000}
 .hero video{position:absolute;inset:0;height:100%;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 48%,rgba(0,0,0,.45))}
-.deg{margin:0 0 6px;padding-left:20px;display:grid;gap:4px;font-weight:700;color:var(--g)}.hero>*{z-index:1}.hero>video{z-index:0}.hero{justify-content:flex-end;padding-top:72px}.hero>nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s}.hero>nav.on{background:#171111}
+.sm{display:none!important}.deg{margin:0 0 6px;padding-left:20px;display:grid;gap:4px;font-weight:700;color:var(--g)}.hero>*{z-index:1}.hero>video{z-index:0}.hero{justify-content:flex-end;padding-top:72px}.hero>nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s}.hero>nav.on{background:#171111}
 #pause{position:absolute;top:14px;right:max(14px,calc(5vw - 14px));z-index:21;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.15);cursor:pointer;opacity:.6;transition:opacity .2s;display:grid;place-items:center}
 #pause:hover,#pause:focus-visible{opacity:1}.hero>nav.on~#pause{z-index:1}
 #pause:before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px;box-sizing:border-box}
@@ -47,7 +47,7 @@ figure{margin:0}figcaption{font-size:16px;padding-top:8px;color:inherit}
 .tl .w{max-width:none;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.tl .w>*{width:100%;max-width:1160px;margin-left:auto;margin-right:auto}.tl ol{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:1fr 1fr;--c:clamp(100px,9vw,170px);column-gap:var(--c)}
 .tl ol:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#5a4744}
 .tl li{position:relative;z-index:1}.tl li:nth-child(even){margin-top:150px;margin-bottom:-150px}
-.won{display:block;margin-top:8px}.won span{display:list-item;list-style:disc;margin-left:20px;font-weight:500;font-size:17px;line-height:1.45}.won span::marker{color:var(--g)}article .res{font-weight:600}
+.won{display:block;margin-top:8px}.won>span{display:list-item;list-style:disc;margin-left:20px;font-weight:500;font-size:17px;line-height:1.45}.won>span::marker{color:var(--g)}article .res{font-weight:600}
 .tl li:last-child{margin-bottom:0}.tl ol{padding-bottom:0}
 .tl li+li+li{padding-top:52px}.side{margin-top:clamp(64px,8vw,110px)}.side h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:22px}#side{display:grid;gap:20px}.tl .side .feat{display:grid;grid-template-columns:clamp(110px,31%,300px) minmax(0,1fr)}.tl .side .feat img{height:auto;align-self:center}
 .tl li:after{content:"";position:absolute;width:calc(var(--c)/2 - 1px);height:2px;background:#5a4744;right:calc(1px - var(--c)/2);top:calc(var(--y,0px) + 60px)}
@@ -106,27 +106,33 @@ article header{margin:0 auto}
 #pane:not(.zoom){overflow:hidden;grid-template-rows:minmax(0,1fr)}#cap{padding:10px 16px;font-size:16px;max-width:none}
 .end{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1560px;margin:auto}.end img{aspect-ratio:4/5;object-fit:cover;object-position:40% 60%}.end h3{margin-top:22px}.end h2{font-size:clamp(46px,6vw,80px)}
 footer{display:block}.end .row a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:20px;margin-right:18px}
-@media(max-width:760px){body{font-size:17px}.hero:after{background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.74) 58%,rgba(0,0,0,.2) 78%,rgba(0,0,0,.45))}.hero video{object-position:50% 40%}
+@media(max-width:760px){body{font-size:17px}
+/* Phones: the whole robot shows above the name instead of filling the screen behind it */
+.hero:after{content:none}.hero video{position:relative;inset:auto;height:auto;aspect-ratio:16/9;margin:auto 0;-webkit-mask:linear-gradient(#0000,#000 8%,#000 82%,#0000);mask:linear-gradient(#0000,#000 8%,#000 82%,#0000)}
+.t{padding-bottom:28px}.t p,.feat,.end p{text-wrap:balance}.nm{text-wrap:balance}h1{font-size:min(84px,21vw)}
+.lg{display:none}.sm{display:inline!important}.deg{padding-left:18px}.deg li{font-size:min(16px,4.05vw);white-space:nowrap}
+
 .tl ol{grid-template-columns:1fr;padding-left:20px;row-gap:26px}.tl ol:before{left:1px}
 .tl li,.tl li:nth-child(even),.tl li+li+li{margin:0;padding:0;--y:0px}
-.tl li:after,.tl li:nth-child(even):after{width:19px;left:-19px;right:auto;top:44px}.won{grid-column:1/-1;margin-top:10px}.won span{font-size:16px}
+.tl li:after,.tl li:nth-child(even):after{width:19px;left:-19px;right:auto;top:44px}.won{grid-column:1/-1;margin-top:10px}.won>span{font-size:16px}
 .tl a{display:grid;grid-template-columns:40% 1fr;column-gap:14px;align-content:center}.pic{grid-row:1/3}.nm{font-size:29px;margin:0;align-self:end}.dt{font-size:17px;align-self:start}
 .pic{align-self:center}.wip{font-size:14px;margin:4px 0 0;display:table}.feat{grid-template-columns:120px minmax(0,1fr)}.rep{grid-template-columns:90px minmax(0,1fr);gap:16px;padding:14px}.end{grid-template-columns:1fr}.end img{aspect-ratio:1;object-position:40% 32%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:480px){.cta{gap:8px;flex-wrap:nowrap}.cta .btn{padding:0 10px;font-size:16px;white-space:nowrap;flex:1 1 auto;justify-content:center}}
+@media(max-width:480px){.won>span{font-size:min(16px,3.9vw)}.tl a{grid-template-columns:36% 1fr;column-gap:12px}.nm{font-size:min(29px,7.1vw)}.end .row{flex-wrap:nowrap;justify-content:space-between;gap:10px}.end .row a{font-size:min(18px,4.2vw);margin:0}.cta{gap:8px;flex-wrap:nowrap}.cta .btn{padding:0 10px;font-size:16px;white-space:nowrap;flex:1 1 auto;justify-content:center}}
+#leadership{scroll-margin-top:20px}@media(max-width:480px){nav{column-gap:14px}nav a{font-size:16px}}@media(max-width:380px){nav{column-gap:11px}nav a{font-size:15px}}
 </style>
 </head>
 <body>
 <div id="home">
 <header class="hero">
 <video id="loop" muted loop playsinline preload="auto" poster="media/nemesis-poster.jpg" aria-label="NEMESIS, a black and red 250 pound combat robot, lit in the dark"></video>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <button id="pause" type="button" aria-label="Pause video"></button>
-<div class="t"><h1>Evan Beller</h1><p>I design, build, and test robots and automated systems, from the first CAD model to working hardware.</p><ul class="deg"><li>BS Mechanical Engineering at USC, expected 2027</li><li>MS Product Development Engineering at USC, expected 2028</li></ul>
+<div class="t"><h1>Evan Beller</h1><p>I design, build, and test robots and automated systems, from the first CAD model to working hardware.</p><ul class="deg"><li><span class="lg">BS Mechanical Engineering at USC, expected 2027</span><span class="sm">BS Mechanical Engineering, USC ’27</span></li><li><span class="lg">MS Product Development Engineering at USC, expected 2028</span><span class="sm">MS Product Development Engineering, USC ’28</span></li></ul>
 <div class="row cta"><a class="btn f" href="#work">See the projects</a><a class="btn f" href="#contact">Contact</a><a class="btn" href="#resume">Resume</a></div></div>
 </header>
 
-<main class="tl" id="work"><section class="w" style="padding-bottom:0"><h2>Projects</h2><ol id="list"></ol><div class="side"><h2>Teaching and outreach</h2><div id="side"></div></div></section></main>
+<main class="tl" id="work"><section class="w" style="padding-bottom:0"><h2>Projects</h2><ol id="list"></ol><div class="side"><h2 id="leadership">Leadership</h2><div id="side"></div></div></section></main>
 
 <footer class="red" id="about"><div class="end"><img src="media/evan.jpg" loading="lazy" alt="Evan at the wheel of a sailing ship"><div class="head"><h2 id="contact">Contact</h2><p>Have a project or a problem to solve? I’d like to hear about it.</p><div class="row"><a href="mailto:ebeller@usc.edu">ebeller@usc.edu</a><a href="#resume">Resume</a><a href="https://www.linkedin.com/in/evanbeller">LinkedIn</a><a href="https://github.com/EvanBeller">GitHub</a></div></div></div></footer>
 </div>
@@ -135,24 +141,31 @@ footer{display:block}.end .row a{min-height:44px;display:inline-flex;align-items
 <dialog id="view" aria-label="Picture viewer"><div class="bar"><span id="num"></span><button class="btn f x" id="shut">Close ✕</button></div><div id="pane"><img id="big" alt=""><video id="clip" controls muted loop playsinline hidden></video></div><p id="cap"></p><button class="ar" id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="ar" id="next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
 <script>
 {
-// One entry per project, newest first. `won` = timeline bullets (a leading ~ keeps one off the project page),
+// One entry per project, newest first. `won` = timeline bullets (a leading ~ keeps one off the project page; text after | is the one-line phone version),
 // `did` = my contributions, `lead` = main picture, `pics` = gallery [file, caption, 'v' for video, poster],
 // `pics2` = a second row of pictures, `facts` = [big, small], `more` = [button text, hidden html], `of` = sits under another project, `side` = below the timeline.
 const work=[
 {slug:'water-drone',sq:'tl-drone',name:'Water-to-air drone',date:'Fall 2026',wip:1,
- won:['Invited to present at an AIAA conference, April 2027'],
+ won:['Invited to present at an AIAA conference, April 2027|Invited to present at AIAA, April 2027'],
  line:'A drone designed to launch from underwater into flight by changing its blade angle mid-spin.',
  did:['Led the test stands, from design to pool testing','Designed the pulley system for the pool rig','Built the LabVIEW program that records thrust'],
  lead:['drone-hero','The drone'],
  facts:[['2.4 s','fastest climb to the surface'],['~50%','more efficient with our best blade timing']],
  pics:[['drone-launch','Launching out of the pool','v'],['drone-pulley-cad','My pulley design'],['labview-back','Block diagram of my LabVIEW program'],['drone-team','Presenting at the Senior Design Expo']]},
 {slug:'phone-finder',sq:'tl-phone',name:'Phone finder remote',date:'Fall 2026',
- won:['~Designed, built, and programmed independently'],
+ won:['~Designed, built, and programmed independently|Designed, built, and coded independently'],
  line:'My mom kept losing her phone. Now one button makes it ring, even on silent.',
  did:['Designed and 3D-printed the case','Built the electronics around an ESP32','Set up the cloud server that rings the phone'],
  lead:['phone-lit','The finished remote'],
  pics:[['phone-1','Version 1'],['phone-2','Version 2, opened up'],['phone-3','Version 3'],['phone-cad','The final CAD']],
  link:['https://github.com/EvanBeller/findmy-remote','See it on GitHub']},
+{slug:'arc-board',side:1,sq:'tl-board',name:'Running USC’s robot combat club',date:'2023–now',
+ line:'Keeping a student-run club funded, supplied, and competing.',
+ did:['As Treasurer, managed the budget to build a 250 lb robot','Tracked every order across three USC funding sources','Planned competition travel and logistics every year','Secured special USC funding for two national competitions'],
+ lead:['board-group','Some of the USC Advanced Robotic Combat team'],cap:1,
+ facts:[['$60K+','budget managed'],['5 → 200+','students']],
+ pics:[['board-table','Recruiting at the involvement fair'],['board-parts','China shipment parts I helped procure'],['board-team','First assembly with those parts'],['board-build','New members soldering robots']],
+ more:['How I got two nationals trips funded','<p><b>Pittsburgh, 2024.</b> In our first year, we won Most Destructive at Sacramento Bot Battles and were unexpectedly invited to nationals across the country. We were five students in a club that wasn’t registered with USC yet. I worked with the engineering school and convinced the department chair to fully fund the trip. We came home 5th of 33, with 2nd in Documentation.</p><p><b>Illinois, 2025.</b> The next year, I secured a special USC grant to send our team to RoboBrawl X, the collegiate nationals. We placed 2nd of 32.</p>']},
 {slug:'autodesk',side:1,sq:'tl-adesk',name:'Autodesk Student Ambassador',date:'2025–now',
  line:'I teach USC students to design in 3D with Autodesk Fusion.',
  did:['Lead hands-on Fusion workshops','Give talks every semester with 3D4E, USC’s 3D printing club','Introduce student clubs to free Autodesk tools'],
@@ -165,13 +178,13 @@ const work=[
  lead:['table-build','Building the frame'],
  pics:[['table-frame','The frame'],['table-legs','Bracing the legs'],['table-side','The finished table']]},
 {slug:'carbon-fiber-robot',sq:'tl-rwth',name:'Robotic carbon-fiber draping',date:'Summer 2026',
- won:['Research internship at RWTH Aachen University, Germany'],
+ won:['Research internship at RWTH Aachen University, Germany|Research intern at RWTH Aachen, Germany'],
  line:'Exploring how robots can assist with molding carbon fiber.',
  did:['Found that a robot could automate most of the process','Wrote the Python that syncs a robot arm with eight actuators','Designed a modular platform for swapping molds quickly','Developed the robot’s pressing paths'],
  lead:['rwth-run','One continuous run, shown at 2x speed','v'],cap:1,
  pics:[['rwth-platform2','The platform I designed'],['rwth-paths','The pressing paths'],['rwth-result','The final part, smoothed by hand'],['rwth-poster','Presenting my research poster']]},
 {slug:'nemesis',sq:'tl-nemesis',name:'Nemesis: 250 lb combat robot',date:'2025–2026',
- won:['Selected as a BattleBots Pro League alternate, 2026','First AI-driven 250 lb BattleBot','~Led the five-person chassis and drivetrain subteam'],
+ won:['Selected as a BattleBots Pro League alternate, 2026|BattleBots Pro League alternate, 2026','First AI-driven 250 lb BattleBot','~Led the five-person chassis and drivetrain subteam|Led the chassis and drivetrain subteam'],
  line:'Built by USC students to compete at BattleBots.',
  did:['Led the five-person chassis and drivetrain subteam','Designed the frame rails, gearbox mounts, and wheel assemblies','Used simulation to cut weight without losing strength','Worked hands-on through prep, assembly, and competition repairs'],
  lead:['nemesis-hero','Nemesis'],
@@ -179,13 +192,13 @@ const work=[
  pics2:[['nem-rail','Drive rail, pocketed from 3.34 to 2.75 lb'],['nem-sim','Simulating the pocketed bottom plate']],
  link:['https://youtu.be/Quz0lhr2ee4','Watch robot reveal']},
 {slug:'drone-cad',sq:'tl-cad',name:'Reverse-engineering a drone in CAD',date:'Fall 2025',
- won:['~Modeled in full without access to the physical drone'],
+ won:['~Modeled in full without access to the physical drone|Modeled in full without the physical drone'],
  line:'A complete 3D model of a commercial drone, built only from photos and its manual.',
  did:['Standardized every drawing across the team','Modeled the motor and propeller guard in Siemens NX','Led the report and presentation'],
  lead:['cad-exploded','Exploded view'],fit:1,
  pics:[['cad-ref','Where we started'],['cad-folded','Our model, folded'],['cad-motor','My motor drawing']]},
 {slug:'aethon',sq:'tl-aethon',name:'Aethon: 30 lb combat robot',date:'2024–2025',
- won:['Awarded 2nd of 32, RoboBrawl X nationals, 2025','Awarded 3rd of 13, SCAR Big Bot Brawl, 2025','Ranked 5th of 10, NHRL 30 lb class, 2025'],
+ won:['Awarded 2nd of 32, RoboBrawl X nationals, 2025|Awarded 2nd of 32, RoboBrawl X, 2025','Awarded 3rd of 13, SCAR Big Bot Brawl, 2025','Ranked 5th of 10, NHRL 30 lb class, 2025'],
  line:'A spinning saw on a swinging arm.',
  did:['Led the weapon subteam','Designed the armor steel blade and titanium arm','Developed a 3D-printed clutch that slips to protect the gearbox'],
  lead:['aethon-poster','Aethon'],
@@ -193,13 +206,13 @@ const work=[
  pics2:[['arm-topology','Topology study of the weapon arm'],['clutch-rings','3D-printed clutch rings'],['clutch-slip','Testing the clutch in a vise','v']],
  link:['https://youtu.be/vEExM-aK7U4','Watch robot reveal']},
 {slug:'plant-robot',sq:'tl-plant',wip:'Revision coming in 2027',name:'1 lb combat robot design',date:'Summer 2024',
- won:['~Designed for USC ARC’s summer leadership training'],
+ won:['~Designed for USC ARC’s summer leadership training|Designed for USC ARC’s leadership training'],
  line:'My design from a summer exercise for USC ARC’s leads.',
  did:['Designed the full robot in SolidWorks'],
  next:['Make better use of the space','Simulate load paths to redo the pocketing more efficiently','Print a competition-ready version'],
  lead:['plant','The design'],pics:[]},
 {slug:'queen-of-hearts',sq:'tl-queen',name:'Queen of Hearts: 12/15 lb combat robot',date:'Spring 2024',
- won:['Awarded Most Destructive, Sacramento Bot Battles, 2024','Awarded 2nd in Documentation, ’Burgh Bash nationals, 2024','Ranked 5th of 33, ’Burgh Bash nationals, 2024'],
+ won:['Awarded Most Destructive, Sacramento Bot Battles, 2024|Awarded Most Destructive, Sacramento, 2024','Awarded 2nd in Documentation, ’Burgh Bash nationals, 2024|Awarded 2nd in Documentation, ’Burgh Bash','Ranked 5th of 33, ’Burgh Bash nationals, 2024|Ranked 5th of 33, ’Burgh Bash, 2024'],
  line:'Our first competition robot, a four-wheel-drive vertical spinner.',
  did:['Weapon Lead','Head of Scouting','Helped earn a perfect score in the judges’ interview'],
  lead:['queen-loop','Highlights from Sacramento','v'],
@@ -212,15 +225,15 @@ const work=[
  facts:[['38.9 g','total weight'],['~3x','stronger than our first version']],
  pics:[['bridge-first-flat','The first version'],['bridge-graph','Load tests of both versions'],['bridge-stress','Stress simulation of the final design']]},
 {slug:'arc',sq:'tl-arc',name:'Starting a robot combat team',date:'2023',
- won:['~Co-founded the team, now more than 200 students'],
+ won:['~Co-founded the team, now more than 200 students|Co-founded the team, now 200+ students'],
  line:'Five of us started USC Advanced Robotic Combat. We now compete nationally.',
- did:['Co-founder','Vice President, 2023 to 2025','Treasurer, 2025 to 2026','Social Chair, 2026'],
+ did:['Co-founded the team with four other students','Led subteams on all three of our main robots'],feat:'arc-board',
  lead:['arc-team','The team'],
  facts:[['5 → 200+','students'],['2nd of 32','at collegiate nationals, 2025']],
  pics:[['queen-crew','2024, Queen of Hearts'],['aethon-crew','2025, Aethon'],['nem-battlebots','2026, Nemesis']],
  more:['See competition history and stats',['table',['Date','Competition','Robot','Result','Wins–losses'],["November 2023", "Battle for Los Angeles", "Queen of Hearts, 12 lb", "6th of 6", "0–5"],["April 2024", "Sacramento Bot Battles", "Queen of Hearts, 15 lb", "4th of 25, Most Destructive", "4–2"],["May 2024", "’Burgh Bash nationals, Pittsburgh", "Queen of Hearts, 15 lb", "5th of 33, 2nd in documentation", "2–2"],["September 2024", "Maker Faire Orange County", "Queen of Hearts, 12 lb", "4th of 14", "3–2"],["February 2025", "UC Irvine Antweight Assault", "Seven new-member robots, 1 lb", "1st and 3rd of 25, Most Destructive, Rumble winner", ""],["March 2025", "NHRL, Connecticut", "Aethon, 30 lb", "5th of 10, quarterfinalist", "1–2"],["March 2025", "SCAR Big Bot Brawl", "Aethon, 30 lb", "3rd of 13", "3–2"],["April 2025", "RoboBrawl X collegiate nationals, Illinois", "Aethon, 30 lb", "2nd of 32", "5–1"],["2026", "BattleBots Pro League", "Nemesis, 250 lb", "Selected as an alternate", ""]]]},
 {slug:'bone-scans',sq:'dexa-flow',name:'Automating bone scan reports',date:'2023–2024',
- won:['Automation tool for Renaissance Imaging Medical Associates'],
+ won:['Automation tool for Renaissance Imaging Medical Associates|Automation tool for Renaissance Imaging'],
  line:'Turning pictures of DEXA scans into searchable reports.',
  did:['Proposed a way to make image-only scan reports searchable','Assembled a three-person team to build it','Co-developed a working prototype using Google OCR'],
  lead:['dexa-flow','Scans by Jmarchn (CC BY-SA 3.0) and Dr. Caroline Lebreton (CC BY 2.0), from Wikimedia Commons, edited and translated'],
@@ -233,20 +246,20 @@ const work=[
  pics:[['tv-label','RCA model GJR641PR, built May 1984 in Bloomington, Indiana'],['tv-inside','Inside the TV'],['tv-off','With a blown fuse, it wouldn’t turn on'],['tv-ad','A September 1984 ad for the same model, $499']],
  more:['Have this TV with the same problem?','<p>Mine is an RCA GJR641PR, 120 V, 60 Hz. Check the main fuse first. Mine was a Bel Fuse 3AG 3-R, rated 3 A at 250 V. Match the rating printed on your own fuse.</p><p><strong>Be careful:</strong> unplug the set first. The picture tube can hold a dangerous charge even when unplugged.</p><p><a class="btn" href="https://www.digikey.com/en/products/detail/bel-fuse-inc/3AG-3-R/1009832">See the fuse on DigiKey</a></p><p>The 1984 ad is from the <a href="https://cdnc.ucr.edu/?a=d&d=SBS19840904.1.35">San Bernardino Sun, September 4, 1984</a>, in the California Digital Newspaper Collection.</p>']},
 {slug:'high-school-robotics',sq:'tl-frc',name:'Leading my high school robotics team',date:'2019–2023',
- won:['Won the 2020 Los Angeles Regional','Highest ranking in team history, 11th of 44, 2023'],
+ won:['Won the 2020 Los Angeles Regional','Highest ranking in team history, 11th of 44, 2023|Team’s highest ranking, 11th of 44, 2023'],
  line:'I rebuilt our FIRST Robotics team after the pandemic.',
  did:['Captained the 2023 team','Rebuilt the program with mostly first-year students'],
  lead:['frc-2023','The 2023 team'],
  pics:[['frc-scoring','Picking up a cone and scoring it','v'],['frc-me','With our 2023 robot'],['frc-assembly','Building the drive base'],['frc-winners','2020 regional winners']],
  link:['https://www.youtube.com/watch?v=v-MM4lVcd_0','Watch robot reveal']},
 {slug:'first-pc',sq:'tl-pc',name:'Building my first PC',date:'2018',
- won:['~Researched, selected, and assembled every component'],
+ won:['~Researched, selected, and assembled every component|Selected and assembled every component'],
  line:'I wanted to play games with my friends, so I built my own computer in middle school.',
  did:['Paid for it with chores and odd jobs','Taught myself through YouTube and internet forums','Chose and assembled every part'],
  lead:['pc-open','Inside the PC'],pics:[['pc-glass','Behind the glass'],['tl-pc','A closer look'],['pc-lit','Lit up'],['pc-closed','Closed up']],
  more:['See the parts list',['table',['Part','Model'],['Processor','AMD Ryzen 5 1500X'],['Graphics card','MSI Radeon RX 580, 8 GB'],['Motherboard','MSI B350 Tomahawk'],['Memory','G.Skill Ripjaws V, 16 GB'],['Storage','Samsung 850 Evo SSD, 250 GB'],['Power supply','EVGA SuperNOVA 650 G1']]]}];
 // Picture sizes, so pages don’t jump while loading
-const sizes={"adesk-class":[1400,1050],"adesk-crowd":[1400,933],"adesk-fusion":[1400,1050],"adesk-hero":[1400,933],"adesk-table":[1190,1400],"aethon-crew":[1500,1000],"aethon-poster":[1280,720],"aethon-spin":[1500,913],"arc-team":[1600,1067],"arm-topology":[1500,669],"bridge-first-flat":[1000,750],"bridge-graph":[1200,800],"bridge-load":[1340,660],"bridge-stress":[1318,701],"cad-exploded":[1375,1034],"cad-folded":[847,576],"cad-motor":[1400,990],"cad-ref":[1400,746],"clutch-rings":[830,830],"clutch-slip":[960,540],"daybreak-flip":[1280,720],"dexa-find":[1200,866],"dexa-flow":[1200,800],"dexa-read":[1200,799],"dexa-scan":[1200,800],"drone-hero":[1200,1600],"drone-launch":[720,700],"drone-pulley-cad":[840,620],"drone-team":[1290,938],"frc-2023":[1120,1400],"frc-assembly":[1400,1050],"frc-me":[1170,1354],"frc-scoring":[1280,720],"frc-winners":[1400,713],"kaaza-fire":[1280,720],"labview-back":[2490,720],"nem-battlebots":[1800,1200],"nem-chassis":[1447,1056],"nem-drive":[886,516],"nem-rail":[1500,614],"nem-sim":[1308,724],"nemesis-hero":[1800,1200],"pc-closed":[1193,1400],"pc-glass":[1400,1325],"pc-lit":[1050,1400],"pc-open":[1050,1400],"phone-1":[750,1000],"phone-2":[1200,1600],"phone-3":[750,1000],"phone-cad":[901,847],"phone-lit":[1800,1200],"plant":[1400,933],"queen-crew":[1400,945],"queen-loop":[1280,720],"queen-of-hearts":[1000,750],"queen-solo":[1216,717],"rwth-paths":[1130,1400],"rwth-platform2":[1400,1009],"rwth-poster":[1300,975],"rwth-result":[637,477],"rwth-run":[1280,720],"table-build":[1536,1024],"table-frame":[921,878],"table-legs":[1312,1400],"table-side":[1136,757],"tl-pc":[1200,800],"tv-ad":[612,1200],"tv-inside":[1050,1400],"tv-label":[1200,950],"tv-off":[1500,1260],"tv-tetris":[1500,1263],"resume":[1700,2200],"aethon-loop":[1280,720]};
+const sizes={"adesk-class":[1400,1050],"adesk-crowd":[1400,933],"adesk-fusion":[1400,1050],"adesk-hero":[1400,933],"adesk-table":[1190,1400],"aethon-crew":[1500,1000],"aethon-poster":[1280,720],"aethon-spin":[1500,913],"arc-team":[1600,1067],"arm-topology":[1500,669],"board-build":[1400,1050],"board-group":[1600,809],"board-parts":[1400,1050],"board-table":[1400,933],"board-team":[1500,1180],"bridge-first-flat":[1000,750],"bridge-graph":[1200,800],"bridge-load":[1340,660],"bridge-stress":[1318,701],"cad-exploded":[1375,1034],"cad-folded":[847,576],"cad-motor":[1400,990],"cad-ref":[1400,746],"clutch-rings":[830,830],"clutch-slip":[960,540],"daybreak-flip":[1280,720],"dexa-find":[1200,866],"dexa-flow":[1200,800],"dexa-read":[1200,799],"dexa-scan":[1200,800],"drone-hero":[1200,1600],"drone-launch":[720,700],"drone-pulley-cad":[840,620],"drone-team":[1290,938],"frc-2023":[1120,1400],"frc-assembly":[1400,1050],"frc-me":[1170,1354],"frc-scoring":[1280,720],"frc-winners":[1400,713],"kaaza-fire":[1280,720],"labview-back":[2490,720],"nem-battlebots":[1800,1200],"nem-chassis":[1447,1056],"nem-drive":[886,516],"nem-rail":[1500,614],"nem-sim":[1308,724],"nemesis-hero":[1800,1200],"pc-closed":[1193,1400],"pc-glass":[1400,1325],"pc-lit":[1050,1400],"pc-open":[1050,1400],"phone-1":[750,1000],"phone-2":[1200,1600],"phone-3":[750,1000],"phone-cad":[901,847],"phone-lit":[1800,1200],"plant":[1400,933],"queen-crew":[1400,945],"queen-loop":[1280,720],"queen-of-hearts":[1000,750],"queen-solo":[1216,717],"rwth-paths":[1130,1400],"rwth-platform2":[1400,1009],"rwth-poster":[1300,975],"rwth-result":[637,477],"rwth-run":[1280,720],"table-build":[1536,1024],"table-frame":[921,878],"table-legs":[1312,1400],"table-side":[1136,757],"tl-pc":[1200,800],"tv-ad":[612,1200],"tv-inside":[1050,1400],"tv-label":[1200,950],"tv-off":[1500,1260],"tv-tetris":[1500,1263],"resume":[1700,2200],"aethon-loop":[1280,720]};
 
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)');
 const v=$('loop'),pb=$('pause');
@@ -254,7 +267,7 @@ v.src=innerWidth<760?'media/nemesis-loop-small.mp4':'media/nemesis-loop.mp4';
 const label=()=>{pb.classList.toggle('off',v.paused);pb.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
 v.onplay=v.onpause=label;pb.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
 
-const bar=document.querySelector('.hero>nav'),tint=()=>bar.classList.toggle('on',scrollY>innerHeight*.5);
+const bar=document.querySelector('.hero>nav'),tint=()=>bar.classList.toggle('on',scrollY>(innerWidth<=760?20:innerHeight*.5));
 addEventListener('scroll',tint,{passive:true});tint();
 
 const src=f=>f.startsWith('../')?f.slice(3)+'.jpg':`media/${f}.jpg`;
@@ -269,7 +282,9 @@ const feature=s=>{const w=work.find(w=>w.slug==s);return `<a class="feat" href="
 // Pages marked "of" sit under another project instead of on the timeline
 const main=work.filter(w=>!w.of&&!w.side);
 $('side').innerHTML=work.filter(w=>w.side).map(w=>feature(w.slug)).join('');
-$('list').innerHTML=main.map((w,i)=>`<li><a href="#${w.slug}"><span class="pic"><img src="media/${w.sq}.jpg" ${i>1?'loading="lazy" ':''}width="1200" height="800" alt=""></span><span class="nm">${w.name}</span><span class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</span>${w.won?`<span class="won">${w.won.map(x=>`<span>${x.replace('~','')}</span>`).join('')}</span>`:''}</a></li>`).join('');
+// 'long text|short text': the short one shows on phones
+const duo=x=>{const [a,b]=x.split('|');return b?`<span class="lg">${a}</span><span class="sm">${b}</span>`:a};
+$('list').innerHTML=main.map((w,i)=>`<li><a href="#${w.slug}"><span class="pic"><img src="media/${w.sq}.jpg" ${i>1?'loading="lazy" ':''}width="1200" height="800" alt=""></span><span class="nm">${w.name}</span><span class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</span>${w.won?`<span class="won">${w.won.map(x=>`<span>${duo(x.replace('~',''))}</span>`).join('')}</span>`:''}</a></li>`).join('');
 
 // Pages: the address after # picks the project; anything else is the home page.
 const home=$('home'),page=$('page');let homeY=0,open=null,toTop=false;
@@ -279,7 +294,7 @@ page.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]'))toTop=t
 // Inside Claude a page can only save files through claude.use; on a normal website the plain link works.
 const PDF='Evan-Beller-Resume.pdf';
 const resume=()=>{open='resume';v.pause();home.hidden=true;page.hidden=false;document.title='Resume | Evan Beller';
- page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a><a href="#work">All projects</a><a href="#contact">Contact</a></nav>
+ page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <article class="cv"><div class="cvh"><h1 tabindex="-1">Resume</h1><a class="btn f" id="pdf" href="${PDF}" target="_blank" hidden>Download PDF</a></div>${fig(['resume','Evan Beller’s resume'])}</article>`;
  scrollTo({top:0,behavior:'instant'});page.querySelector('h1').focus({preventScroll:true});
  const b=$('pdf');if(!self.claude?.use){b.hidden=false;return}
@@ -294,9 +309,9 @@ const go=()=>{const id=location.hash.slice(1),i=work.findIndex(w=>w.slug==id);
    if($(id)&&id!='work'&&(id!='home'||toTop))$(id).scrollIntoView();else{scrollTo({top:homeY||a.getBoundingClientRect().top+scrollY-120,behavior:'instant'});a.focus({preventScroll:true})}toTop=false}
   else if(t)t.scrollIntoView();
   if(!calm.matches)v.play().catch(()=>{});return}
- const w=work[i],m=main.indexOf(w),up=work.find(x=>x.slug==w.of),n=main[m-1],o=m<0?null:main[m+1],won=(w.won||[]).filter(x=>x[0]!='~');
+ const w=work[i],m=main.indexOf(w),up=work.find(x=>x.slug==w.of),n=main[m-1],o=m<0?null:main[m+1],won=(w.won||[]).filter(x=>x[0]!='~').map(x=>x.split('|')[0]);
  open=w.slug;v.pause();home.hidden=true;page.hidden=false;document.title=w.name+' | Evan Beller';
- page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a>${up?`<a href="#${up.slug}">Aethon</a>`:''}<a href="#work">All projects</a><a href="#contact">Contact</a></nav>
+ page.innerHTML=`<nav aria-label="Main"><a href="#home">Home</a>${up?`<a href="#${up.slug}">Aethon</a>`:''}<a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <article><header style="--la:${(sizes[w.lead[0]][0]/sizes[w.lead[0]][1]).toFixed(3)}"><div class="top"><p class="dt">${w.date}${w.wip?`<b class="wip">${w.wip==1?'In progress':w.wip}</b>`:''}</p><h1 tabindex="-1">${w.name}</h1></div><div class="say"><p class="line">${w.line}</p>${won.length?`<ul class="res">${won.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
 <div class="lead${w.fit?' fit':''}${w.cap?' cap':''}">${fig(w.lead)}</div>
 <section class="did"><div><h2>What I did</h2>${li(w.did)}</div>${w.next?`<div><h2>What’s next</h2>${li(w.next)}</div>`:''}${w.facts?`<dl class="facts">${w.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</section></header>
